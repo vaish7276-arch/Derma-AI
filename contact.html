@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | DERMA AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Supabase SDK & Initialization -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = 'https://cjrvteugapeacrxgvzis.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_heWtCLK13Kkr8Nuv3hRpRg_T_5Zq5nM';
+        if (typeof supabase !== 'undefined') {
+            window.db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
+    </script>
+</head>
+<body style="background: #fbfbfb;">
+    <header class="header">
+        <div class="logo"><a href="index.html" style="text-decoration:none; color:inherit;">DERMA AI</a></div>
+        <nav class="nav">
+            <a href="index.html">Home</a>
+            <a href="quiz.html">Diagnostics</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+    </header>
+
+    <main style="padding: 180px 8% 100px; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; min-height: 80vh;">
+        <div class="contact-info">
+            <span class="hero-tagline" style="display:block; margin-bottom: 2rem;">Connectivity</span>
+            <h1 class="hero-title" style="font-size: 4rem; line-height: 1.1; margin-bottom: 3rem;">Reach the <br><span class="italic">Derma Lab</span></h1>
+            <p style="color: #666; font-size: 1.1rem; line-height: 1.8; margin-bottom: 4rem;">Our clinical team is available for deep-tissue diagnostics and custom ritual consultations. Reach out for expert guidance on your biological blueprint.</p>
+            
+            <div class="contact-details">
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; color: #c3a17a; margin-bottom: 0.5rem;">Clinical HQ</h4>
+                    <p>102 Lexia Tower, Science District<br>New York, NY 10012</p>
+                </div>
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; color: #c3a17a; margin-bottom: 0.5rem;">Call The Lab</h4>
+                    <p>+1 (800) DERMA-AI</p>
+                </div>
+                <div>
+                    <h4 style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; color: #c3a17a; margin-bottom: 0.5rem;">Digital Inquiries</h4>
+                    <p>concierge@derma-ai.lab</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form-container">
+            <form id="contact-form" class="contact-form">
+                <div class="form-group" style="margin-bottom: 2.5rem;">
+                    <label style="display:block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 1rem; color: #999;">Your Full Identity</label>
+                    <input type="text" id="user_name" placeholder="John Doe" required style="width:100%; padding: 1.5rem; background: #fff; border: 1px solid #eee; border-radius: 15px; font-family: inherit; font-size: 1rem; outline: none; transition: 0.3s;" onfocus="this.style.borderColor='#c3a17a'">
+                </div>
+                <div class="form-group" style="margin-bottom: 2.5rem;">
+                    <label style="display:block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 1rem; color: #999;">Digital Address</label>
+                    <input type="email" id="user_email" placeholder="john@example.com" required style="width:100%; padding: 1.5rem; background: #fff; border: 1px solid #eee; border-radius: 15px; font-family: inherit; font-size: 1rem; outline: none; transition: 0.3s;" onfocus="this.style.borderColor='#c3a17a'">
+                </div>
+                <div class="form-group" style="margin-bottom: 3.5rem;">
+                    <label style="display:block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 1rem; color: #999;">Scientific Inquiry</label>
+                    <textarea id="user_message" placeholder="Describe your skin concerns or diagnostic questions..." required style="width:100%; padding: 1.5rem; background: #fff; border: 1px solid #eee; border-radius: 15px; font-family: inherit; font-size: 1rem; outline: none; transition: 0.3s; min-height: 200px; resize: vertical;" onfocus="this.style.borderColor='#c3a17a'"></textarea>
+                </div>
+                <button type="submit" class="btn-luxury" style="width: 100%;">Dispatch Transmission</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = 'Transmitting...';
+            btn.disabled = true;
+
+            const name = document.getElementById('user_name').value;
+            const email = document.getElementById('user_email').value;
+            const message = document.getElementById('user_message').value;
+
+            if (window.db) {
+                const { error } = await window.db.from('contacts').insert([{ name, email, message }]);
+                if (error) {
+                    alert('Transmission interrupted. Ensure your Supabase table "contacts" is created.');
+                    console.error(error);
+                } else {
+                    alert('Message sent to the Lab. We will analyze your query shortly.');
+                    e.target.reset();
+                }
+            } else {
+                alert('Lab connection not established. Check your Supabase credentials in supabase-config.js');
+            }
+            
+            btn.innerText = originalText;
+            btn.disabled = false;
+        });
+    </script>
+
+    <footer style="background:#0a1012; color: white; padding: 6rem 8%; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;">
+        <div>
+            <div class="logo" style="color: white; margin-bottom: 2rem;">DERMA AI</div>
+            <p style="opacity: 0.5; font-weight: 200;">Pioneering clinical efficacy through algorithmic data.</p>
+        </div>
+        <div style="text-align: right; opacity: 0.4; font-size: 0.8rem;">
+            &copy; 2026 DERMA AI LABS.
+        </div>
+    </footer>
+</body>
+</html>

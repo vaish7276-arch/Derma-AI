@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DERMA AI | Pure Science, Bespoke Rituals</title>
+    <meta name="description" content="AI-Powered Dermatologist. Advanced skin diagnosis and custom routines.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Supabase SDK & Initialization -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = 'https://cjrvteugapeacrxgvzis.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_heWtCLK13Kkr8Nuv3hRpRg_T_5Zq5nM';
+        if (typeof supabase !== 'undefined') {
+            window.db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">DERMA AI</div>
+        <nav class="nav">
+            <a href="index.html">Home</a>
+            <a href="quiz.html">Diagnostics</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-mesh"></div>
+        <div class="hero-content">
+            <span class="hero-tagline">Excellence in Skin Science</span>
+            <h1 class="hero-title">
+                The Science of <br>
+                <span class="italic">Pure Radiance</span>
+            </h1>
+            <p class="hero-description" style="font-weight: 200; font-size: 1.3rem; margin-bottom: 3rem; color: #555;">
+                Harnessing clinical diagnostics to curate a precision ritual <br> tailored to your unique biological blueprint.
+            </p>
+            <div class="cta-group">
+                <a href="quiz.html" class="btn-luxury" style="text-decoration:none; display:inline-block;">Begin Diagnostics</a>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background:#0a1012; color: white; padding: 6rem 8%; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;">
+        <div>
+            <div class="logo" style="color: white; margin-bottom: 2rem;">DERMA AI</div>
+            <p style="opacity: 0.5; font-weight: 200;">Pioneering the intersection of algorithmic data and dermatological science to bring clinical efficacy into the home.</p>
+        </div>
+        <div style="text-align: right; opacity: 0.4; font-size: 0.8rem;">
+            &copy; 2026 DERMA AI LABS. <br>
+            All Rights Reserved. <br>
+            Strictly Confidential.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
